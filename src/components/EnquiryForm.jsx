@@ -33,18 +33,15 @@ export default function EnquiryForm({ onLeadChange }) {
       return;
     }
     setError("");
-    // No backend is wired up yet — this simply confirms the enquiry locally.
-    // Connect this to Formspree, EmailJS, or a Vercel serverless function
-    // that emails/stores the lead once you're ready. See the README.
     setSubmitted(true);
   }
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-brass-light/50 bg-ivory/50 p-8 text-center">
+      <div className="rounded-2xl border border-brass-light/50 bg-ivory/50 p-6 sm:p-8 text-center">
         <CheckCircle2 size={36} className="mx-auto text-brass" />
         <h3 className="mt-4 font-display text-xl text-ink">Thank you, {form.name.split(" ")[0]}</h3>
-        <p className="mt-2 text-sm text-stone">
+        <p className="mt-2 text-xs sm:text-sm text-stone">
           We've noted your interest in {PROGRAMS.find((p) => p.id === form.programId)?.title}. A
           counsellor will call you within one business day.
         </p>
@@ -53,8 +50,8 @@ export default function EnquiryForm({ onLeadChange }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid sm:grid-cols-2 gap-5">
+    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+      <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
         {FIELDS.map((f) => (
           <div key={f.name} className={f.name === "email" ? "sm:col-span-2" : ""}>
             <label className="block text-xs font-semibold uppercase tracking-wide text-stone">
@@ -65,7 +62,7 @@ export default function EnquiryForm({ onLeadChange }) {
               required={f.required}
               value={form[f.name]}
               onChange={(e) => update(f.name, e.target.value)}
-              className="mt-2 w-full rounded-xl border border-ivory bg-ivory/50 px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brass"
+              className="mt-1.5 sm:mt-2 w-full rounded-xl border border-ivory bg-ivory/60 px-4 py-3 text-base sm:text-sm text-ink outline-none transition-colors focus:border-brass focus:bg-white"
               placeholder={f.label}
             />
           </div>
@@ -79,7 +76,7 @@ export default function EnquiryForm({ onLeadChange }) {
         <select
           value={form.programId}
           onChange={(e) => update("programId", e.target.value)}
-          className="mt-2 w-full rounded-xl border border-ivory bg-ivory/50 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-brass"
+          className="mt-1.5 sm:mt-2 w-full rounded-xl border border-ivory bg-ivory/60 px-4 py-3 text-base sm:text-sm font-medium text-ink outline-none transition-colors focus:border-brass focus:bg-white"
         >
           {PROGRAMS.map((p) => (
             <option key={p.id} value={p.id}>
@@ -97,7 +94,7 @@ export default function EnquiryForm({ onLeadChange }) {
           rows={3}
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
-          className="mt-2 w-full resize-none rounded-xl border border-ivory bg-ivory/50 px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brass"
+          className="mt-1.5 sm:mt-2 w-full resize-none rounded-xl border border-ivory bg-ivory/60 px-4 py-3 text-base sm:text-sm text-ink outline-none transition-colors focus:border-brass focus:bg-white"
           placeholder="Tell us about your target exam or timeline"
         />
       </div>
@@ -107,7 +104,7 @@ export default function EnquiryForm({ onLeadChange }) {
       <motion.button
         whileTap={{ scale: 0.98 }}
         type="submit"
-        className="w-full rounded-full border border-ink px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+        className="w-full rounded-full border border-ink px-6 py-3.5 sm:py-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white active:bg-ink active:text-white"
       >
         Request a Callback
       </motion.button>
