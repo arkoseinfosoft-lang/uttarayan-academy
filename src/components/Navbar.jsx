@@ -43,16 +43,13 @@ export default function Navbar({ activeId }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Ensure body scroll is never locked
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, []);
 
   // Close menu on Escape key
   useEffect(() => {
@@ -70,25 +67,22 @@ export default function Navbar({ activeId }) {
       e.preventDefault();
     }
     
-    // Unlock body scroll immediately so browser can scroll
-    document.body.style.overflow = "";
+    // Close mobile menu immediately
     setOpen(false);
 
-    const el = document.getElementById(targetId);
-    if (el) {
-      const headerOffset = 72;
-      const elementPosition = el.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: "smooth",
-      });
-
-      if (window.history.pushState) {
-        window.history.pushState(null, "", `#${targetId}`);
+    const performScroll = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.history.pushState) {
+          window.history.pushState(null, "", `#${targetId}`);
+        }
       }
-    }
+    };
+
+    // Execute immediately and once more after drawer starts closing
+    performScroll();
+    setTimeout(performScroll, 50);
   }, []);
 
   return (
@@ -153,7 +147,7 @@ export default function Navbar({ activeId }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="lg:hidden overflow-hidden bg-white border-t border-brass-light/30 shadow-xl"
             >
               <div className="px-5 py-5 max-h-[calc(100vh-80px)] overflow-y-auto">
